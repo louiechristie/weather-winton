@@ -44,7 +44,7 @@
     "eslint-plugin-jest": "29.17.2",
     "globals": "17.15.0",
     "neostandard": "0.14.2",
-    "next": "16.4.6",
+    "next": "16.5.0",
     "react": "19",
     "react-dom": "19",
     "temporal-polyfill": "1.0.9",
