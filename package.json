@@ -87,7 +87,7 @@
   },
   "overrides": {
     "eslint": "10.17.0",
-    "glob": "15.0.18"
+    "glob": "15.0.19"
   },
   "engines": {
     "node": "26.x"
