@@ -62,4 +62,22 @@ describe('get storm name', () => {
 
     expect(getStormName(instant, false, true)).toEqual('Boelo');
   });
+
+  test('should return Eric, when date is 30 December 2026, and weather is windy', () => {
+    const instant = Temporal.Instant.from('2026-12-30T00:00:00Z');
+
+    expect(getStormName(instant, true, false)).toEqual('Eric');
+  });
+
+  test('should return Eric on the predicted final day, 4 January 2027', () => {
+    const instant = Temporal.Instant.from('2027-01-04T00:00:00Z');
+
+    expect(getStormName(instant, false, true)).toEqual('Eric');
+  });
+
+  test('should return null after the predicted end date, 5 January 2027', () => {
+    const instant = Temporal.Instant.from('2027-01-05T00:00:00Z');
+
+    expect(getStormName(instant, true, true)).toEqual(null);
+  });
 });

@@ -115,6 +115,26 @@ const getStormName = (
     return 'Boelo';
   }
 
+  stormStartDate = Temporal.Instant.from(
+    '2026-12-30T00+00:00[Europe/London]'
+  );
+  stormEndDate = Temporal.Instant.from(
+    '2027-01-05T00+00:00[Europe/London]'
+  );
+
+  dateIsAfterStormStart =
+    date.epochMilliseconds >= stormStartDate.epochMilliseconds;
+  dateIsBeforeStormEnd =
+    date.epochMilliseconds < stormEndDate.epochMilliseconds;
+
+  if (
+    dateIsAfterStormStart &&
+    dateIsBeforeStormEnd &&
+    (isWindy || isTakeRaincoat)
+  ) {
+    return 'Eric';
+  }
+
   return null;
 };
 
