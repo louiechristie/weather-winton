@@ -1,5 +1,7 @@
 import { Temporal } from 'temporal-polyfill/full';
-import getStormName from './getStormName';
+import getStormName, {
+  getStormNameFromPublishedStorms,
+} from './getStormName';
 
 describe('get storm name', () => {
   test('should return null, when date is 7 December 2025', () => {
@@ -79,5 +81,33 @@ describe('get storm name', () => {
     const instant = Temporal.Instant.from('2027-01-05T00:00:00Z');
 
     expect(getStormName(instant, true, true)).toEqual(null);
+  });
+
+  test('should return a published future storm within its active dates', () => {
+    const instant = Temporal.Instant.from('2027-01-03T00:00:00Z');
+
+    expect(
+      getStormNameFromPublishedStorms(instant, false, true, [
+        {
+          name: 'Chloe',
+          startDate: '2027-01-02',
+          endDateExclusive: '2027-01-06',
+        },
+      ])
+    ).toEqual('Chloe');
+  });
+
+  test('should not return a published future storm outside its active dates', () => {
+    const instant = Temporal.Instant.from('2027-01-06T00:00:00Z');
+
+    expect(
+      getStormNameFromPublishedStorms(instant, true, true, [
+        {
+          name: 'Chloe',
+          startDate: '2027-01-02',
+          endDateExclusive: '2027-01-06',
+        },
+      ])
+    ).toEqual(null);
   });
 });

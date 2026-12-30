@@ -1,4 +1,32 @@
 import { Temporal } from 'temporal-polyfill/full';
+import stormsFromEric from '../../data/storms-from-eric.json' with {
+  type: 'json',
+};
+import type { PublishedStorm } from './parseStormSummary';
+
+export const getStormNameFromPublishedStorms = (
+  date: Temporal.Instant,
+  isWindy: boolean,
+  isTakeRaincoat: boolean,
+  storms: PublishedStorm[]
+) => {
+  if (!isWindy && !isTakeRaincoat) {
+    return null;
+  }
+
+  const milliseconds = date.epochMilliseconds;
+  const storm = storms.find(({ startDate, endDateExclusive }) => {
+    const stormStart = Temporal.Instant.from(`${startDate}T00:00:00Z`);
+    const stormEnd = Temporal.Instant.from(`${endDateExclusive}T00:00:00Z`);
+
+    return (
+      milliseconds >= stormStart.epochMilliseconds &&
+      milliseconds < stormEnd.epochMilliseconds
+    );
+  });
+
+  return storm?.name ?? null;
+};
 
 const getStormName = (
   date: Temporal.Instant,
@@ -115,27 +143,12 @@ const getStormName = (
     return 'Boelo';
   }
 
-  stormStartDate = Temporal.Instant.from(
-    '2026-12-30T00+00:00[Europe/London]'
+  return getStormNameFromPublishedStorms(
+    date,
+    isWindy,
+    isTakeRaincoat,
+    stormsFromEric
   );
-  stormEndDate = Temporal.Instant.from(
-    '2027-01-05T00+00:00[Europe/London]'
-  );
-
-  dateIsAfterStormStart =
-    date.epochMilliseconds >= stormStartDate.epochMilliseconds;
-  dateIsBeforeStormEnd =
-    date.epochMilliseconds < stormEndDate.epochMilliseconds;
-
-  if (
-    dateIsAfterStormStart &&
-    dateIsBeforeStormEnd &&
-    (isWindy || isTakeRaincoat)
-  ) {
-    return 'Eric';
-  }
-
-  return null;
 };
 
 export default getStormName;
