@@ -1,6 +1,6 @@
 import type { Item } from '../transformMetOfficeJSON';
 import { getTemperatureFriendlyDirectoryName } from '../getRoomTemperatureComfortFromCelsius';
-// @ts-expect-error because we are running generating images at command line with experimental Node Typescript support
+// @ts-expect-error because tsx runs this script with TypeScript support
 import { weatherTypes } from '../../types/metOffice.ts';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any

@@ -13,7 +13,7 @@
   "main": "index.js",
   "scripts": {
     "start": "next dev --turbopack",
-    "prebuild": "node --experimental-transform-types ./scripts/generateStormNames.ts",
+    "prebuild": "node ./scripts/generateStormNames.ts",
     "build": "TZ='Europe/London' next build",
     "serve": "npx serve@latest out",
     "test": "npm run lint && npm run test:unit && npm run test:integration",
@@ -28,7 +28,7 @@
     "lint": "npm run lint:tsc && eslint --ext .js,.jsx,.ts,.tsx,.mjs --ignore-pattern 'playwright-report' --ignore-pattern 'node_modules' --ignore-pattern '.cache' --ignore-pattern 'public' --ignore-pattern 'out' --ignore-pattern '.next' --ignore-pattern 'data/daily/daily.js' && stylelint --ignore-path .gitignore '**/*.css'",
     "lint:fix": "eslint --ext .js,.jsx,.ts,.tsx,.mjs --ignore-pattern 'playwright-report' --ignore-pattern 'node_modules' --ignore-pattern '.cache' --ignore-pattern 'public' --fix ; stylelint --ignore-path .gitignore '**/*.css' --fix",
     "npm:check": "npx npm-check --specials=eslint,jest,prettier",
-    "generate:images": "NODE_ENV=production node --experimental-transform-types ./generateImages.ts",
+    "generate:images": "NODE_ENV=production tsx ./generateImages.ts",
     "lighthouse:autorun": "npx @lhci/cli autorun",
     "lighthouse:open": "npx @lhci/cli open",
     "lighthouse": "npm run lighthouse:autorun ; npm run lighthouse:open",
@@ -83,6 +83,7 @@
     "stylelint-prettier": "5.1.0",
     "ts-jest": "29.4.16",
     "ts-node": "10.9.2",
+    "tsx": "^4.23.18",
     "typescript": "npm:@typescript/typescript6@6.0.3",
     "typescript-eslint": "8.79.0"
   },

@@ -7,11 +7,11 @@ import utc from 'dayjs/plugin/utc.js';
 import customParseFormat from 'dayjs/plugin/customParseFormat.js';
 import Color from 'color';
 import 'dotenv/config';
-// @ts-expect-error because we are running this at command line with experimental Node Typescript support
+// @ts-expect-error because tsx runs this script with TypeScript support
 import { weatherTypes } from './src/types/metOffice.ts';
-// @ts-expect-error because we are running this at command line with experimental Node Typescript support
+// @ts-expect-error because tsx runs this script with TypeScript support
 import { getImageDirectory } from './src/utilities/file/getImageDirectory.ts';
-// @ts-expect-error because we are running this at command line with experimental Node Typescript support
+// @ts-expect-error because tsx runs this script with TypeScript support
 import { friendlyTemperatures } from './src/types/weatherItems.ts';
 
 dayjs.extend(utc);

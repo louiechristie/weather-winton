@@ -1,7 +1,7 @@
 import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { z } from 'zod';
-// Node runs this script directly with experimental TypeScript support.
+// Node runs this script directly with built-in TypeScript support.
 // @ts-expect-error because the Node command requires the .ts extension
 import { parseStormSummary } from '../src/utilities/parseStormSummary.ts';
 
