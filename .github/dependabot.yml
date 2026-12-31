@@ -1,11 +1,25 @@
+# This file configures scheduled version updates. Dependabot security update
+# PRs are enabled separately in repository settings.
 version: 2
 updates:
-  - package-ecosystem: 'github-actions'
+  # Check npm dependencies in package.json and package-lock.json daily.
+  - package-ecosystem: 'npm'
     directory: '/'
     schedule:
       interval: 'daily'
+    # Delay updates by the specified number of days based on their version type.
     cooldown:
       default-days: 3
       semver-major-days: 14
       semver-minor-days: 7
       semver-patch-days: 3
+
+  # Check action and reusable-workflow versions referenced with "uses:" in
+  # .github/workflows/ daily (e.g., "uses: actions/checkout@v4").
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'daily'
+    # Apply a three-day delay to all action updates.
+    cooldown:
+      default-days: 3
